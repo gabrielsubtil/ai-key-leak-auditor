@@ -1,0 +1,22 @@
+{
+    "name": "ai-key-leak-auditor",
+    "version": "1.0.0",
+    "description": "Chrome Extension for auditing AI API keys leaks.",
+    "keywords": [
+        "security",
+        "ai",
+        "api-key",
+        "chrome-extension",
+        "auditor",
+        "gemini",
+        "openai"
+    ],
+    "author": "",
+    "license": "PolyForm-Shield-1.0.0",
+    "scripts": {
+        "lint": "eslint src/**/*.js"
+    },
+    "devDependencies": {
+        "eslint": "^8.56.0"
+    }
+}

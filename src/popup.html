@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="styles.css">
+    <title>AI Key Leak Auditor</title>
+</head>
+
+<body>
+    <div id="app" class="container">
+        <div id="loading" class="content">
+            <div class="loader"></div>
+            <p>Scanning...</p>
+        </div>
+
+        <div id="safe-state" class="container state-safe hidden">
+            <header>Secure</header>
+            <div class="content">
+                <div class="icon">✓</div>
+                <h2>Nenhuma chave detectada</h2>
+                <p id="safe-details" style="text-align: center; color: #666;">
+                    Foram analisados X arquivos usando verificação estática local.
+                </p>
+            </div>
+        </div>
+
+        <div id="danger-state" class="container state-danger hidden">
+            <header>ATENÇÃO: CHAVES ENCONTRADAS</header>
+            <div class="content" style="justify-content: flex-start; padding: 10px;">
+                <div class="icon" style="font-size: 40px;">⚠️</div>
+                <table id="results-table">
+                    <thead>
+                        <tr>
+                            <th>API</th>
+                            <th>Arquivo</th>
+                            <th>Snippet</th>
+                            <th>Ação</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Rows injected via JS -->
+                    </tbody>
+                </table>
+                <div style="margin-top: 15px; text-align: center;">
+                    <button id="copy-report-btn" class="secondary-btn">📄 Copiar Relatório Completo (Debug)</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="verification-view" class="container hidden">
+            <header>
+                <button id="back-btn" class="back-btn">←</button>
+                Diagnóstico
+            </header>
+            <div class="content" style="justify-content: flex-start; padding: 10px;">
+                <div class="verification-header">
+                    <h3 id="verifying-provider">Google Gemini</h3>
+                    <p class="subtext">Validando status por modelo</p>
+                </div>
+
+                <div id="verification-results" class="verification-list custom-scroll">
+                    <!-- Verification items injected here -->
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="logger.js"></script>
+    <script src="utils.js"></script>
+    <script src="popup.js"></script>
+</body>
+
+</html>
